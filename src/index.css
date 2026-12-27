@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hc-orange: #FF6B00;
+  --color-hc-orange-light: #FF9A3C;
+  --color-hc-soft: #FFF3E8;
+  --color-hc-bg: #F5F6F8;
+  --color-hc-card: #FFFFFF;
+  --color-hc-text: #161616;
+  --color-hc-black: #111318;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F6F8;
+    color: #161616;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #FF6B00;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth hide scrollbars on horizontal filter rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes hc-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hc-splash-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hc-progress-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hc-fade-in {
+  animation: hc-fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hc-splash {
+  animation: hc-splash-pulse 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hc-splash-bar {
+  transform-origin: left center;
+  animation: hc-progress-bar 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hc-word-canvas ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.hc-word-canvas ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.hc-word-canvas h1,
+.hc-word-canvas h2,
+.hc-word-canvas h3 {
+  font-weight: 800;
+  color: #FF6B00;
+  margin: 0.5rem 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .hc-word-root,
+  .hc-word-sheet,
+  .hc-word-sheet * {
+    visibility: visible !important;
+  }
+  .hc-word-chrome {
+    display: none !important;
+  }
+  .hc-word-root {
+    position: static !important;
+    background: #FFFFFF !important;
+  }
+  .hc-word-sheet {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.5in !important;
+    margin: 0 !important;
+  }
+}

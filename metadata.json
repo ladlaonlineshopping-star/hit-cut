@@ -1,0 +1,6 @@
+{
+  "name": "HIT CUT - All in One Video Editor",
+  "description": "HIT CUT Version 4 — Islamic & All-in-One HD video editor with templates, in-app audio/voice/text tools, coins, PRO packages, chat, ads control, and admin studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
