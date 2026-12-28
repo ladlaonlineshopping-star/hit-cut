@@ -1718,9 +1718,19 @@ async function startServer() {
           next();
           return;
         }
-        const patched = result.code.replace(
+        let patched = result.code.replace(
           'transport.connect(createHMRHandler(handleMessage));',
           '/* HMR WebSocket disabled in middlewareMode */'
+        );
+        // Prevent plugins (e.g. vite-plugin-pwa dev SW notifier) from throwing
+        // SendBeforeConnectError when HMR WebSocket is intentionally disabled.
+        patched = patched.replace(
+          'else throw new SendBeforeConnectError("send was called before connect");',
+          'else return;'
+        );
+        patched = patched.replace(
+          'await invokeableTransport.send(data);',
+          'if (isConnected) await invokeableTransport.send(data);'
         );
         res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
         res.setHeader('Cache-Control', 'no-cache');
